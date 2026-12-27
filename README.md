@@ -1,8 +1,12 @@
 # Future You
 
-Chat with yourself at 40 about money. Enter what you earn, spend, save and owe, then ask "should I buy this $1,400 phone?" The answer comes from the future your numbers lead to, and that future redraws on screen when you try a choice.
+**The $1,400 phone costs you $1,484 by 40. Spending 70% of every pay increase instead of 50% costs you $146,050.**
 
-![Future You](screenshot.png)
+Future You lets you ask yourself at 40 before you spend. Enter what you earn, spend, save and owe, then try a choice and watch your future redraw.
+
+[![A slider lowers how much of each pay increase gets spent, and net worth at 40 climbs from $234,134 to $380,184](docs/demo.gif)](docs/demo.mp4)
+
+[Watch the 46-second demo with sound](docs/demo.mp4). It shows demo mode with the app's example numbers: the replies are scripted and the projections are real.
 
 ## Run it
 
