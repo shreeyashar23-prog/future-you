@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future You</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <section class="future" aria-label="Your future">
+    <header>
+      <h1>Future You</h1>
+      <p id="example-note">These are example numbers. Change them to yours.</p>
+    </header>
+
+    <div class="headline" aria-live="polite">
+      <p class="label">Net worth at 40, in today's dollars</p>
+      <p class="big" id="net">&nbsp;</p>
+      <p class="sub" id="range">&nbsp;</p>
+    </div>
+
+    <figure>
+      <div class="legend">
+        <span><i class="key now"></i>Current path</span>
+        <span id="choice-key" hidden><i class="key alt"></i><b id="choice-name"></b></span>
+        <span><i class="key band"></i>Range if investments do 2 points a year better or worse</span>
+      </div>
+      <div id="chart"></div>
+      <div id="tip" hidden></div>
+    </figure>
+
+    <div id="choice-bar" hidden>
+      <p id="choice-text"></p>
+      <div>
+        <button type="button" id="keep" class="primary">Keep this choice</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div><dt>Out of debt at age</dt><dd id="debt-free"></dd></div>
+      <div><dt>Living costs covered at 40</dt><dd id="years"></dd></div>
+      <div><dt>Spending each month at 40</dt><dd id="spend40"></dd></div>
+    </dl>
+
+    <form id="inputs">
+      <fieldset>
+        <legend>Right now</legend>
+        <label>Age<input type="number" name="age" min="16" max="39" step="1"></label>
+        <label>Take-home pay a month<span class="money"><input type="number" name="income_now" min="0" max="100000" step="any"></span></label>
+        <label>Spending a month<span class="money"><input type="number" name="spending" min="0" max="100000" step="any"></span></label>
+        <label>Savings<span class="money"><input type="number" name="savings" min="0" max="10000000" step="any"></span></label>
+        <label>Investments<span class="money"><input type="number" name="invested" min="0" max="10000000" step="any"></span></label>
+        <label>Student loan<span class="money"><input type="number" name="loan" min="0" max="10000000" step="any"></span></label>
+        <label>Loan interest %<input type="number" name="loan_rate_pct" min="0" max="40" step="any"></label>
+        <label>Credit card debt<span class="money"><input type="number" name="card" min="0" max="10000000" step="any"></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>After you start full-time work</legend>
+        <label>Age you start<input type="number" name="work_age" min="16" max="40" step="1"></label>
+        <label>Take-home pay a month<span class="money"><input type="number" name="income_later" min="0" max="100000" step="any"></span></label>
+      </fieldset>
+      <fieldset class="habits">
+        <legend>Your habits</legend>
+        <label>When your pay goes up, how much of the extra do you spend?
+          <span class="slide"><input type="range" name="raise_spent_pct" min="0" max="100" step="5"><output></output></span></label>
+        <label>How much of your leftover money do you invest?
+          <span class="slide"><input type="range" name="invest_pct" min="0" max="100" step="5"><output></output></span></label>
+        <label>How is it invested?
+          <select name="mix">
+            <option value="cash">Savings account</option>
+            <option value="balanced">Balanced (60% stocks)</option>
+            <option value="growth">Mostly stocks (90%)</option>
+          </select></label>
+      </fieldset>
+      <p id="input-error" role="alert"></p>
+    </form>
+
+    <details>
+      <summary>Year by year</summary>
+      <table><thead><tr><th>Age</th><th>Net worth</th><th>Low</th><th>High</th></tr></thead><tbody id="rows"></tbody></table>
+    </details>
+    <details>
+      <summary>What this assumes</summary>
+      <p>Before inflation, a year: inflation 2.1%, pay growth 3.1%, savings 2.4%, bonds 3.2% and stocks 6.5%, based on the 2026 Projection Assumption Guidelines from FP Canada and the Institute of Financial Planning. We also assume 0.5% in investment fees and 19.99% credit card interest.</p>
+      <p>Leftover money pays off debt first. If you run short, savings go first, then investments, then a credit card. Loan interest builds up while you study, and tax on investment growth is left out.</p>
+      <p>It's an estimate for learning, not financial advice.</p>
+    </details>
+  </section>
+
+  <section class="chat" aria-label="Chat with yourself at 40">
+    <header>
+      <h2>You, at 40</h2>
+      <p id="mode"></p>
+    </header>
+    <div id="log" role="log"></div>
+    <div id="prompts"></div>
+    <form id="ask">
+      <input id="message" maxlength="1000" autocomplete="off" aria-label="Ask yourself at 40" placeholder="Should I buy…">
+      <button class="primary">Ask</button>
+    </form>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
