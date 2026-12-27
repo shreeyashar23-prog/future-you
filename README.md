@@ -4,9 +4,9 @@
 
 Future You lets you ask yourself at 40 before you spend. Enter what you earn, spend, save and owe, then try a choice and watch your future redraw.
 
-[![A slider lowers how much of each pay increase gets spent, and net worth at 40 climbs from $234,134 to $380,184](docs/demo.gif)](docs/demo.mp4)
+[![A slider lowers how much of each pay increase gets spent, and net worth at 40 climbs from $234,134 to $380,184](docs/demo.gif)](docs/demo.mp4?raw=true)
 
-[Watch the 46-second demo with sound](docs/demo.mp4). It shows demo mode with the app's example numbers: the replies are scripted and the projections are real.
+[Download the 46-second demo with sound](docs/demo.mp4?raw=true). It shows demo mode with the app's example numbers: the replies are scripted and the projections are real.
 
 ## Run it
 
